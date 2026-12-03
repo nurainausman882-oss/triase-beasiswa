@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 API_KEY = os.getenv("GEMINI_API_KEY")
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")  # ganti lewat .env bila model berubah
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")  # ganti lewat .env bila model berubah
 TIMEOUT_DETIK = 30
 
 KUNCI_WAJIB = [
