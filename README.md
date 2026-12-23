@@ -1,22 +1,31 @@
-# Triase FAQ Beasiswa - Core Logic (Sprint 1)
+# Triase FAQ Beasiswa (Kelompok 3) - Sprint 1 & 2
 
-Modul `core.py` menerima pertanyaan pendaftar beasiswa, memanggil LLM (Gemini), dan mengembalikan JSON:
-`topik_beasiswa`, `status_cakupan`, `ringkasan_pertanyaan`, `perlu_eskalasi_manusia`.
+Sistem membantu pengelola beasiswa menyaring pertanyaan pendaftar: menentukan topik, status cakupan
+(Dalam/Luar Cakupan), ringkasan, dan perlu tidaknya diteruskan ke panitia.
 
-## Cara Menjalankan
-1. Clone repositori:
-   `git clone <URL_REPOSITORI>` lalu `cd triase-beasiswa`
-2. Buat & aktifkan virtual environment:
+## Struktur Folder
+| Berkas | Peran |
+|---|---|
+| `core.py` | "Otak" sistem: prompt, pemanggilan API LLM, dekode & validasi JSON. Fungsi utama `triase_pertanyaan(pertanyaan) -> dict`. Tidak mengimpor Streamlit. |
+| `app.py` | Antarmuka web Streamlit. Hanya mengimpor `core.py`, tanpa salinan prompt atau kode API. |
+| `.env` | Kunci API (lokal, TIDAK di-commit). |
+| `.env.example` | Template variabel lingkungan tanpa kunci asli. |
+| `requirements.txt` | Dependensi: python-dotenv, requests, streamlit. |
+| `catatan_uji.md` | Hasil uji terminal Sprint 1 (U1-U3). |
+
+## Persiapan
+1. Clone repositori: `git clone <Uhttps://github.com/nurainausman882-oss/triase-beasiswa.git>` lalu `cd` ke foldernya.
+2. Buat & aktifkan venv:
    - Windows: `python -m venv .venv` lalu `.venv\Scripts\activate`
+     (jika diblokir: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`)
    - macOS/Linux: `python3 -m venv .venv` lalu `source .venv/bin/activate`
 3. Pasang dependensi: `pip install -r requirements.txt`
-4. Salin `.env.example` menjadi `.env` (Windows: `copy .env.example .env`; macOS/Linux: `cp .env.example .env`),
-   lalu isi `GEMINI_API_KEY` Anda sendiri di `.env`. Jangan pernah commit berkas `.env`.
-5. Jalankan: `python core.py`, lalu ketik pertanyaan di terminal.
+4. Salin `.env.example` menjadi `.env`, lalu isi `GEMINI_API_KEY` Anda sendiri. Jangan di-commit.
 
-## Pengujian
-Lihat `catatan_uji.md` untuk 3 kasus uji (U1 normal, U2 parsial, U3 ekstrem).
+## Menjalankan
+- Uji terminal (Sprint 1): `python core.py`
+- Antarmuka web (Sprint 2): `streamlit run app.py` lalu buka `http://localhost:8501`
 
 ## Catatan
-- Hasil AI hanya triase awal; panitia beasiswa tetap memverifikasi dan memutuskan.
-- UI (Streamlit) baru dibuat di Sprint 2.
+- Hasil sistem hanya triase awal; keputusan akhir tetap oleh panitia beasiswa.
+- Stress test dan perbaikan prompt berlapis dijadwalkan pada Sprint 3.
